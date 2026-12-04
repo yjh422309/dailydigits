@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DailyDigits — One Puzzle. Everyone. Every Day.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Daily<span class="accent">Digits</span></h1>
+    <p class="tagline">One 4-digit code. Six tries. Same puzzle for everyone, every day.</p>
+    <div class="meta">
+      <span id="dateLabel"></span>
+      <span id="streakLabel" title="Current streak">🔥 0</span>
+      <span id="nextLabel" title="Next puzzle in"></span>
+    </div>
+  </header>
+
+  <div id="message" class="message" aria-live="polite"></div>
+
+  <main id="board" class="board" aria-label="Guess board"></main>
+
+  <section id="resultPanel" class="result hidden">
+    <h2 id="resultTitle"></h2>
+    <p id="resultStats"></p>
+    <pre id="sharePreview" class="share-preview"></pre>
+    <button id="shareBtn" class="share-btn">📋 Copy Result</button>
+  </section>
+
+  <section class="pad" aria-label="Number pad">
+    <div class="pad-row">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button>
+    </div>
+    <div class="pad-row">
+      <button data-key="6">6</button><button data-key="7">7</button><button data-key="8">8</button>
+      <button data-key="9">9</button><button data-key="0">0</button>
+    </div>
+    <div class="pad-row">
+      <button data-key="back" class="wide">⌫ Delete</button>
+      <button data-key="enter" class="wide enter">Enter ↵</button>
+    </div>
+  </section>
+
+  <details class="howto">
+    <summary>How to play</summary>
+    <p>Guess today's secret 4-digit code in 6 tries. All four digits are different.</p>
+    <ul>
+      <li>🟩 Right digit, right spot</li>
+      <li>🟨 Right digit, wrong spot</li>
+      <li>⬛ Digit is not in the code</li>
+    </ul>
+    <p>A new code drops at midnight. Keep your daily streak alive!</p>
+  </details>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
